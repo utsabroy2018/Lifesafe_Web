@@ -6,10 +6,10 @@ import { getPageById } from "../services/wordpressApi";
 const CUSTOMERS_PER_PAGE = 10;
 const BRANCHES = [
   { name: "Kolkata", state: "West Bengal", type: "Headquarters", x: 642, y: 510 },
-  { name: "Raipur", state: "Chhattisgarh", type: "Branch office", x: 474, y: 536 },
-  { name: "Bhubaneswar", state: "Odisha", type: "Branch office", x: 552, y: 565 },
   { name: "Siliguri", state: "West Bengal", type: "Branch office", x: 645, y: 380 },
   { name: "Guwahati", state: "Assam", type: "Branch office", x: 776, y: 395 },
+  { name: "Bhubaneswar", state: "Odisha", type: "Branch office", x: 552, y: 565 },
+  { name: "Raipur", state: "Chhattisgarh", type: "Branch office", x: 474, y: 536 },
 ];
 
 export default function Branch() {
