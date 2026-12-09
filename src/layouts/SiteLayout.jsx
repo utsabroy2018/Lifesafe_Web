@@ -19,8 +19,19 @@ export default function SiteLayout() {
   const [isAboutMenuOpen, setIsAboutMenuOpen] = useState(false);
   const [isServicesMenuOpen, setIsServicesMenuOpen] = useState(false);
   const [isProductsMenuOpen, setIsProductsMenuOpen] = useState(false);
+  const [areSimpleMenusDismissed, setAreSimpleMenusDismissed] = useState(false);
+  const [isProductsMenuDismissed, setIsProductsMenuDismissed] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [catalogQuery, setCatalogQuery] = useState('');
+
+  const closeNavigationMenus = () => {
+    setIsAboutMenuOpen(false);
+    setIsServicesMenuOpen(false);
+    setIsProductsMenuOpen(false);
+    setAreSimpleMenusDismissed(true);
+    setIsProductsMenuDismissed(true);
+    setIsNavOpen(false);
+  };
 
   useEffect(() => {
     let active = true;
@@ -130,13 +141,14 @@ export default function SiteLayout() {
 
                   if (label === 'About Life Safe') {
                     return (
-                      <li className="nav-item category-nav-item" key={to}>
+                      <li className={`nav-item category-nav-item${areSimpleMenusDismissed ? ' is-dismissed' : ''}`} key={to}
+                        onMouseEnter={() => setAreSimpleMenusDismissed(false)}>
                         <button
                           type="button"
                           className="nav-link"
                           aria-expanded={isAboutMenuOpen}
                           aria-controls="about-menu"
-                          onClick={() => { setIsAboutMenuOpen((isOpen) => !isOpen); setIsServicesMenuOpen(false); }}
+                          onClick={() => { setAreSimpleMenusDismissed(false); setIsAboutMenuOpen((isOpen) => !isOpen); setIsServicesMenuOpen(false); }}
                         >
                           {label}
                           <i className={`bi bi-chevron-${isAboutMenuOpen ? 'up' : 'down'}`} />
@@ -147,14 +159,14 @@ export default function SiteLayout() {
                           id="about-menu"
                         >
 
-                          <Link to="/about" onClick={() => { setIsAboutMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/about" onClick={closeNavigationMenus}>
                             About Life Safe
                           </Link>
 
-                          <Link to="/our-mission" onClick={() => { setIsAboutMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/our-mission" onClick={closeNavigationMenus}>
                             Our Mission
                           </Link>
-                          <Link to="/our-vision" onClick={() => { setIsAboutMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/our-vision" onClick={closeNavigationMenus}>
                             Our Vision
                           </Link>
                         </div>
@@ -164,13 +176,14 @@ export default function SiteLayout() {
 
                   if (label === 'Services') {
                     return (
-                      <li className="nav-item category-nav-item" key={to}>
+                      <li className={`nav-item category-nav-item${areSimpleMenusDismissed ? ' is-dismissed' : ''}`} key={to}
+                        onMouseEnter={() => setAreSimpleMenusDismissed(false)}>
                         <button
                           type="button"
                           className="nav-link"
                           aria-expanded={isServicesMenuOpen}
                           aria-controls="services-menu"
-                          onClick={() => { setIsServicesMenuOpen((isOpen) => !isOpen); setIsAboutMenuOpen(false); }}
+                          onClick={() => { setAreSimpleMenusDismissed(false); setIsServicesMenuOpen((isOpen) => !isOpen); setIsAboutMenuOpen(false); }}
                         >
                           {label}
                           <i className={`bi bi-chevron-${isServicesMenuOpen ? 'up' : 'down'}`} />
@@ -181,18 +194,18 @@ export default function SiteLayout() {
                           id="services-menu"
                         >
 
-                          <Link to="/services" onClick={() => { setIsServicesMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/services" onClick={closeNavigationMenus}>
                             Services
                           </Link>
 
-                          <Link to="/disposables-implants" onClick={() => { setIsServicesMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/disposables-implants" onClick={closeNavigationMenus}>
                             Disposables & Implants
                           </Link>
 
-                          <Link to="/modern-medical-technology" onClick={() => { setIsServicesMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/modern-medical-technology" onClick={closeNavigationMenus}>
                             Modern Medical Technology Solutions.
                           </Link>
-                          <Link to="/biomedical-engineering" onClick={() => { setIsServicesMenuOpen(false); setIsNavOpen(false); }}>
+                          <Link to="/biomedical-engineering" onClick={closeNavigationMenus}>
                             Biomedical Engineering
                           </Link>
                         </div>
@@ -202,19 +215,33 @@ export default function SiteLayout() {
 
                   if (label === 'Products') {
                     return (
-                      <li className="nav-item mega-nav-item category-nav-item__trigger" key={to} 
-                      aria-expanded={setIsProductsMenuOpen}
-                      onClick={() => { setIsProductsMenuOpen((isOpen) => !isOpen); setIsServicesMenuOpen(false); setIsAboutMenuOpen(false); }}
+                      <li className={`nav-item mega-nav-item category-nav-item__trigger${isProductsMenuDismissed ? ' is-dismissed' : ''}`} key={to}
+                      onMouseEnter={() => setIsProductsMenuDismissed(false)}
                       >
-                      <NavLink end={to === '/'} className="nav-link" to={to} onClick={() => { setIsNavOpen(false); setIsProductsMenuOpen(false); }}>
+                      <NavLink end={to === '/'} className="nav-link" to={to} onClick={closeNavigationMenus}>
                           {label}
-                          <i className={`bi bi-chevron-${isProductsMenuOpen ? 'up' : 'down'}`} />
+                          <i className="bi bi-chevron-down products-menu-desktop-icon" />
                         </NavLink>
+                        <button
+                          className="nav-link products-menu-toggle"
+                          type="button"
+                          aria-label={`${isProductsMenuOpen ? 'Close' : 'Open'} products menu`}
+                          aria-expanded={isProductsMenuOpen}
+                          aria-controls="products-mega-menu"
+                          onClick={() => {
+                            setIsProductsMenuDismissed(false);
+                            setIsProductsMenuOpen((isOpen) => !isOpen);
+                            setIsAboutMenuOpen(false);
+                            setIsServicesMenuOpen(false);
+                          }}
+                        >
+                          <i className={`bi bi-chevron-${isProductsMenuOpen ? 'up' : 'down'}`} />
+                        </button>
 
-                        <div className="mega-menu">
+                        <div className={`mega-menu${isProductsMenuOpen ? ' is-open' : ''}`} id="products-mega-menu">
                           <div className="container">
                             <div className="mega-menu__grid">
-                              <Link className="mega-menu__all" to="/products">
+                              <Link className="mega-menu__all" to="/products" onClick={closeNavigationMenus}>
                                 All Products <i className="bi bi-arrow-right" />
                                 
                               </Link>
@@ -223,13 +250,13 @@ export default function SiteLayout() {
                                 <div className="mega-menu__category-column" key={columnIndex}>
                                   {column.map((category) => (
                                     <div className="mega-menu__column" key={category.id}>
-                                      <Link className="mega-menu__heading" to={`/products/${category.slug}`}>
+                                      <Link className="mega-menu__heading" to={`/products/${category.slug}`} onClick={closeNavigationMenus}>
                                         {category.name}
                                       </Link>
 
                                       <div className="mega-menu__links">
                                         {category.products.map((product) => (
-                                          <Link key={product.id} to={`/product/${product.slug}`}>
+                                          <Link key={product.id} to={`/product/${product.slug}`} onClick={closeNavigationMenus}>
                                             {product.name}
                                           </Link>
                                         ))}
